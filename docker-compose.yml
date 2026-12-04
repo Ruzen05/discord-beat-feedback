@@ -1,0 +1,17 @@
+services:
+  beat-feedback:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discord-beat-feedback
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/beat_feedback.db
+    volumes:
+      - beat_feedback_data:/app/data
+
+volumes:
+  beat_feedback_data:
+    driver: local

@@ -1,0 +1,93 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "discord-beat-feedback"
+version = "0.1.0"
+description = "Production-grade Discord bot for music producer beat submissions, structured critiques, weighted leaderboards, and automated weekly ISO recaps."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Ruzen05", email = "akshajchauriha@gmail.com" },
+]
+keywords = [
+    "discord",
+    "discord-bot",
+    "music-production",
+    "beat-feedback",
+    "leaderboard",
+    "sqlite",
+    "asyncio",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "aiosqlite>=0.20.0",
+    "discord.py>=2.5.0",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+beat-feedback = "beat_feedback.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Ruzen05/discord-beat-feedback"
+Repository = "https://github.com/Ruzen05/discord-beat-feedback"
+Issues = "https://github.com/Ruzen05/discord-beat-feedback/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/beat_feedback"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "C4",
+    "PT",
+    "RUF",
+]
+ignore = [
+    "B008",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["beat_feedback"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
